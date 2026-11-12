@@ -23,6 +23,11 @@ Thumbs.db
 guide/
 *.sh
 
+# Local explainer page, not part of the site
+System Design.html
+Portfolio Preview.html
+Long Run Plans.md
+
 # Archived / unused (old UI export, v1 source, scratch files — not used by the app)
 dummy/*
 !dummy/README.txt

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { EXPERIENCES, EDUCATION } from "../constants";
-import { GraduationCap, MapPin, Code2, Briefcase, BookOpen, Github } from "lucide-react";
+import { GraduationCap, MapPin, Code2, Briefcase, BookOpen, Github, Activity } from "lucide-react";
 
 export default function About() {
   const [activeTab, setActiveTab] = useState("skills");
@@ -53,6 +53,29 @@ export default function About() {
               </span>
             ))}
           </div>
+        </div>
+
+        <div className="md:col-span-4 bento-card flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+          <div className="max-w-3xl">
+            <div className="mb-2 flex items-center gap-2.5">
+              <Activity className="h-5 w-5 text-cyan-glow" aria-hidden="true" />
+              <h3 className="font-mono text-sm font-bold uppercase tracking-[0.2em] text-cyan-glow">
+                Infrastructure status
+              </h3>
+            </div>
+            <p className="text-base leading-relaxed text-aluminum/70">
+              This site runs on my own Oracle Cloud server. I manage its deployment,
+              CI/CD pipeline, and infrastructure as I would a production application.
+            </p>
+          </div>
+          <a
+            href="https://stats.uptimerobot.com/jBqpMwt8qI/802770866"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0 border border-outline-v/30 px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-aluminum transition-colors hover:border-cyan-glow hover:text-cyan-glow"
+          >
+            Check live uptime ↗
+          </a>
         </div>
       </div>
 
