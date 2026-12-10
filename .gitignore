@@ -29,7 +29,14 @@ Portfolio Preview.html
 Long Run Plans.md
 Server Notes.md
 Domain Setup Log.md
+Session Handoff.md
 
 # Archived / unused (old UI export, v1 source, scratch files — not used by the app)
 dummy/*
 !dummy/README.txt
+
+# Specs and tickets from the engineering skills, local only
+.scratch/
+
+# My local notes for agents, never committed
+CLAUDE.local.md

@@ -1,28 +1,39 @@
-name: Deploy to Oracle Cloud 
+name: Deploy to Oracle Cloud
 
 on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
+# Never run two deploys at once; a newer push waits for the current one.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
 jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
   deploy:
+    needs: ci
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
+
       - name: Set up Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version-file: .nvmrc
+          cache: npm
+
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+
       - name: Build
         run: npm run build
-        env:
-          VITE_EMAILJS_SERVICE_ID: ${{ secrets.VITE_EMAILJS_SERVICE_ID }}
-          VITE_EMAILJS_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_TEMPLATE_ID }}
-          VITE_EMAILJS_PUBLIC_KEY: ${{ secrets.VITE_EMAILJS_PUBLIC_KEY }}
-
 
       - name: Setup SSH key
         run: |
@@ -31,16 +42,14 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
 
       - name: Add server to known_hosts
-        run: |
-          ssh-keyscan -H 40.233.107.165 >> ~/.ssh/known_hosts
+        run: ssh-keyscan -H "${{ secrets.SERVER_HOST }}" >> ~/.ssh/known_hosts
 
       - name: Copy files to server
-        run: |
-          scp -i ~/.ssh/deploy_key -r dist/* ubuntu@40.233.107.165:/tmp/portfolio
+        run: scp -i ~/.ssh/deploy_key -r dist/* "ubuntu@${{ secrets.SERVER_HOST }}:/tmp/portfolio"
 
       - name: Deploy on server
         run: |
-          ssh -i ~/.ssh/deploy_key ubuntu@40.233.107.165 << 'ENDSSH'
+          ssh -i ~/.ssh/deploy_key "ubuntu@${{ secrets.SERVER_HOST }}" << 'ENDSSH'
             sudo rm -rf /var/www/portfolio/assets
             sudo rm -rf /var/www/portfolio/images
             sudo rm -f /var/www/portfolio/index.html
