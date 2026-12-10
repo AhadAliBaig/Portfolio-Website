@@ -15,6 +15,10 @@ COPY public ./public
 COPY src ./src
 RUN npm run build
 
+# Make every built file readable by anyone, so the image is the same no matter
+# which computer built it (files copied from a Mac can be owner-only)
+RUN find dist -type d -exec chmod 755 {} + && find dist -type f -exec chmod 644 {} +
+
 # Stage 2: serve the built files with nginx, running as a normal user (not root)
 FROM nginxinc/nginx-unprivileged:1.27-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
