@@ -37,3 +37,6 @@ dummy/*
 
 # Specs and tickets from the engineering skills, local only
 .scratch/
+
+# My local notes for agents, never committed
+CLAUDE.local.md
