@@ -25,7 +25,7 @@ The Environment on Ahad's own machine.
 _Avoid_: local, dev server
 
 **Staging**:
-The hosted Environment where a change is checked before it reaches Production.
+The hosted Environment where a change is checked before it reaches Production. Only Ahad can open it.
 _Avoid_: preview, test site
 
 **Production**:
